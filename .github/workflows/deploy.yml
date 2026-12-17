@@ -27,21 +27,21 @@ jobs:
         run: |
           set -e
           mkdir -p apk exe assets
-          curl -fsSL -o index.html "https://aka.doubaocdn.com/s/WCmS3wQt8n"
-          curl -fsSL -o iphone.html "https://aka.doubaocdn.com/s/wmNDC1H87l"
-          curl -fsSL -o README.md "https://aka.doubaocdn.com/s/GqyEyyh3In"
-          curl -fsSL -o assets/cat.png "https://aka.doubaocdn.com/s/Z2NE2uWbUM"
-          curl -fsSL -o assets/promo.mp4 "https://aka.doubaocdn.com/s/eepQgfXAH2"
-          curl -fsSL -o apk/chapter1-winter.apk "https://aka.doubaocdn.com/s/DYsdO6SmbY"
-          curl -fsSL -o apk/chapter2.apk "https://aka.doubaocdn.com/s/zxMTecRLog"
-          curl -fsSL -o apk/chapter3.apk "https://aka.doubaocdn.com/s/Ib1Po2sK8a"
-          curl -fsSL -o apk/chapter4.apk "https://aka.doubaocdn.com/s/QajYIqKmpx"
-          curl -fsSL -o apk/chapter5.apk "https://aka.doubaocdn.com/s/6ELF8V7VRd"
-          curl -fsSL -o exe/chapter1-setup.exe "https://aka.doubaocdn.com/s/ebVTflPWUX"
-          curl -fsSL -o exe/chapter2-setup.exe "https://aka.doubaocdn.com/s/5VZV8pLoAy"
-          curl -fsSL -o exe/chapter3-setup.exe "https://aka.doubaocdn.com/s/wHmSADZAbc"
-          curl -fsSL -o exe/chapter4-setup.exe "https://aka.doubaocdn.com/s/P31FdY7x24"
-          touch .nojekyll
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o index.html "https://aka.doubaocdn.com/s/WCmS3wQt8n"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o iphone.html "https://aka.doubaocdn.com/s/wmNDC1H87l"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o README.md "https://aka.doubaocdn.com/s/GqyEyyh3In"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o assets/cat.png "https://aka.doubaocdn.com/s/Z2NE2uWbUM"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o assets/promo.mp4 "https://aka.doubaocdn.com/s/eepQgfXAH2"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o apk/chapter1-winter.apk "https://aka.doubaocdn.com/s/DYsdO6SmbY"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o apk/chapter2.apk "https://aka.doubaocdn.com/s/zxMTecRLog"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o apk/chapter3.apk "https://aka.doubaocdn.com/s/Ib1Po2sK8a"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o apk/chapter4.apk "https://aka.doubaocdn.com/s/QajYIqKmpx"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o apk/chapter5.apk "https://aka.doubaocdn.com/s/6ELF8V7VRd"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o exe/chapter1-setup.exe "https://aka.doubaocdn.com/s/ebVTflPWUX"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o exe/chapter2-setup.exe "https://aka.doubaocdn.com/s/5VZV8pLoAy"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o exe/chapter3-setup.exe "https://aka.doubaocdn.com/s/wHmSADZAbc"
+          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o exe/chapter4-setup.exe "https://aka.doubaocdn.com/s/P31FdY7x24"
+          echo "fetch done"; ls -la apk exe assets; touch .nojekyll
           ls -laR
       - name: Commit site files to repo
         run: |
