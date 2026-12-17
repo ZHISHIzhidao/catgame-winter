@@ -1,4 +1,4 @@
-name: Deploy Winter Site
+name: Deploy Pages
 
 on:
   push:
@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -23,33 +23,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Fetch site files
-        run: |
-          set -e
-          mkdir -p apk exe assets
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o index.html "https://aka.doubaocdn.com/s/WCmS3wQt8n"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o iphone.html "https://aka.doubaocdn.com/s/wmNDC1H87l"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o README.md "https://aka.doubaocdn.com/s/GqyEyyh3In"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o assets/cat.png "https://aka.doubaocdn.com/s/Z2NE2uWbUM"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o assets/promo.mp4 "https://aka.doubaocdn.com/s/eepQgfXAH2"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o apk/chapter1-winter.apk "https://aka.doubaocdn.com/s/DYsdO6SmbY"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o apk/chapter2.apk "https://aka.doubaocdn.com/s/zxMTecRLog"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o apk/chapter3.apk "https://aka.doubaocdn.com/s/Ib1Po2sK8a"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o apk/chapter4.apk "https://aka.doubaocdn.com/s/QajYIqKmpx"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o apk/chapter5.apk "https://aka.doubaocdn.com/s/6ELF8V7VRd"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o exe/chapter1-setup.exe "https://aka.doubaocdn.com/s/ebVTflPWUX"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o exe/chapter2-setup.exe "https://aka.doubaocdn.com/s/5VZV8pLoAy"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o exe/chapter3-setup.exe "https://aka.doubaocdn.com/s/wHmSADZAbc"
-          curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 -o exe/chapter4-setup.exe "https://aka.doubaocdn.com/s/P31FdY7x24"
-          echo "fetch done"; ls -la apk exe assets; touch .nojekyll
-          ls -laR
-      - name: Commit site files to repo
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Update winter site files [skip ci]" || echo "nothing to commit"
-          git push
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
