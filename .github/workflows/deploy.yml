@@ -1,0 +1,54 @@
+name: Deploy Winter Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Fetch site files
+        run: |
+          set -e
+          mkdir -p apk exe assets
+          curl -fsSL -o index.html "https://aka.doubaocdn.com/s/WCmS3wQt8n"
+          curl -fsSL -o iphone.html "https://aka.doubaocdn.com/s/wmNDC1H87l"
+          curl -fsSL -o README.md "https://aka.doubaocdn.com/s/GqyEyyh3In"
+          curl -fsSL -o assets/cat.png "https://aka.doubaocdn.com/s/Z2NE2uWbUM"
+          curl -fsSL -o assets/promo.mp4 "https://aka.doubaocdn.com/s/eepQgfXAH2"
+          curl -fsSL -o apk/chapter1-winter.apk "https://aka.doubaocdn.com/s/DYsdO6SmbY"
+          curl -fsSL -o apk/chapter2.apk "https://aka.doubaocdn.com/s/zxMTecRLog"
+          curl -fsSL -o apk/chapter3.apk "https://aka.doubaocdn.com/s/Ib1Po2sK8a"
+          curl -fsSL -o apk/chapter4.apk "https://aka.doubaocdn.com/s/QajYIqKmpx"
+          curl -fsSL -o apk/chapter5.apk "https://aka.doubaocdn.com/s/6ELF8V7VRd"
+          curl -fsSL -o exe/chapter1-setup.exe "https://aka.doubaocdn.com/s/ebVTflPWUX"
+          curl -fsSL -o exe/chapter2-setup.exe "https://aka.doubaocdn.com/s/5VZV8pLoAy"
+          curl -fsSL -o exe/chapter3-setup.exe "https://aka.doubaocdn.com/s/wHmSADZAbc"
+          curl -fsSL -o exe/chapter4-setup.exe "https://aka.doubaocdn.com/s/P31FdY7x24"
+          touch .nojekyll
+          ls -laR
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
